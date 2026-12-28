@@ -6,7 +6,7 @@ So naturally, I'm starting from the very bottom. Welcome to **v1: the Bigram mod
 
 ## How it works (no neural nets, no GPUs, no dignity)
 
-It's inside [`chap1.ipynb`](./chap1.ipynb). The whole brain of this "LLM" is:
+The original experiment lives inside [`scratpad/chap1.ipynb`](./scratpad/chap1.ipynb), and now there's a reusable helper in [`bigram.py`](./bigram.py) so other files can import this "dumbest-llm" directly. The whole brain of this "LLM" is:
 
 1. Take a tiny paragraph about a cat, a dog, a bird, and a surprisingly busy neighborhood.
 2. Split it into words and count how many times word B appears right after word A.
@@ -33,6 +33,26 @@ over
 ```
 
 Shakespeare is sweating.
+
+## Usage (`bigram.py` helper)
+
+`bigram.py` is set up as a tiny helper module you can import directly as your very own "dumbest-llm" (see [`test.py`](./test.py) for a full example):
+
+```python
+from bigram import tokenize, train, generate
+
+text = "your tiny training text goes here"
+tokens = tokenize(text)
+matrix, vocab = train(tokens)
+
+print(generate(matrix, vocab, 10))
+```
+
+Or run the demo script:
+
+```bash
+python test.py
+```
 
 ## Roadmap (slowly getting less dumb)
 
